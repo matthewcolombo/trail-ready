@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Build a practice hiking equipment rental order with item totals and a threshold discount.">
+  <title>Equipment Order | Trail Ready</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="order.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <p class="label">Trail Ready | Course Portfolio</p>
+      <h1>Pack for the trail</h1>
+      <p class="subtitle">Sample hiking equipment order</p>
+      <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="contact.html">Contact Me</a>
+        <a href="multimedia.html">Multimedia</a>
+        <a href="howto.html">How-To</a>
+        <a href="order.html" aria-current="page">Order Form</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <section>
+      <h2>Build your equipment order</h2>
+      <p>This is a class demonstration. No rental is booked, and your entries are not sent or saved. Use sample details to try the form. Required fields are marked “required.”</p>
+      <p>Sample daily rates: daypack $10, trekking poles $5 per pair, and rain jacket $8. Choose equipment quantities and rental days. The summary updates as you edit. A 10% discount applies when the subtotal exceeds $100; a subtotal of exactly $100 does not qualify.</p>
+    </section>
+    <form id="order-form">
+      <fieldset>
+        <legend>Contact details</legend>
+        <div class="form-grid">
+          <div><label for="first-name">First name (required)</label><input id="first-name" name="firstName" type="text" autocomplete="given-name" maxlength="60" required></div>
+          <div><label for="last-name">Last name (required)</label><input id="last-name" name="lastName" type="text" autocomplete="family-name" maxlength="60" required></div>
+          <div><label for="email">Email (required)</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+          <div><label for="phone">Phone (optional)</label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Your hiking plans</legend>
+        <div class="form-grid">
+          <div><label for="pickup">Pickup date (required)</label><input id="pickup" name="pickupDate" type="date" required></div>
+          <div><label for="days">Rental days (required)</label><input id="days" name="rentalDays" type="number" min="1" max="14" step="1" value="1" required></div>
+          <div><label for="experience">Hiking experience (required)</label><select id="experience" name="experience" required><option value="">Choose an option</option><option value="beginner">Beginner</option><option value="occasional">Occasional hiker</option><option value="frequent">Frequent hiker</option></select></div>
+          <div><label for="destination">Trail or destination (optional)</label><input id="destination" name="destination" type="text" maxlength="120"></div>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Equipment quantities</legend>
+        <p>Enter 0 for equipment you do not need.</p>
+        <div class="form-grid">
+          <div><label for="daypacks">Daypacks — $10 each per day (required)</label><input id="daypacks" name="daypacks" type="number" min="0" max="20" step="1" value="0" required></div>
+          <div><label for="poles">Trekking pole pairs — $5 per day (required)</label><input id="poles" name="polePairs" type="number" min="0" max="20" step="1" value="0" required></div>
+          <div><label for="jackets">Rain jackets — $8 each per day (required)</label><input id="jackets" name="rainJackets" type="number" min="0" max="20" step="1" value="0" required></div>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Additional details</legend>
+        <label for="notes">Equipment sizes or other notes (optional)</label>
+        <textarea id="notes" name="notes" rows="4" maxlength="1000"></textarea>
+      </fieldset>
+      <section id="order-summary" class="order-summary" aria-labelledby="summary-heading">
+        <h2 id="summary-heading">Your order summary</h2>
+        <p id="order-duration"></p>
+        <ul id="order-items"></ul>
+        <dl class="summary-totals">
+          <dt>Total equipment items</dt><dd id="order-count">0</dd>
+          <dt>Subtotal</dt><dd id="order-subtotal">$0.00</dd>
+          <dt>Discount</dt><dd id="order-discount">$0.00</dd>
+          <dt><strong>Total</strong></dt><dd><strong><output id="order-total" for="days daypacks poles jackets">$0.00</output></strong></dd>
+        </dl>
+        <p id="order-calculation-status" role="status" aria-live="polite">Choose equipment to see your estimate.</p>
+      </section>
+      <div class="form-actions"><button type="button" id="calculate-order" disabled>Calculate order</button><button type="submit" id="check-order" disabled>Check practice order</button><button type="reset" class="secondary">Clear form</button></div>
+      <noscript><p>Enable JavaScript to calculate or check this practice order. No orders can be placed on this demonstration site.</p></noscript>
+      <p id="order-form-status" role="status" aria-live="polite"></p>
+    </form>
+  </main>
+  <footer><div class="container">Trail Ready | Unit 5 | CSCI434 Web Programming</div></footer>
+</body>
+</html>
